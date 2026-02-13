@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnosis Report</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f7ff;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .report-container {
+            background: white;
+            width: 900px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c5282;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #1a3a61;
+            margin-top: 25px;
+            border-bottom: 2px solid #d0e2ff;
+            padding-bottom: 5px;
+        }
+
+        .image-box {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .image-card {
+            width: 48%;
+            text-align: center;
+            background: #f7fbff;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #dce9ff;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .prediction-box {
+            background: #f7fbff;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #dce9ff;
+            margin-top: 15px;
+        }
+
+        .table-box {
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th, td {
+            border: 1px solid #dce9ff;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #e6f0ff;
+        }
+
+        .caption-box, .explanation-box {
+            background: #f7fbff;
+            padding: 12px;
+            border-left: 4px solid #2c5282;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .back-btn {
+            margin-top: 25px;
+            display: block;
+            text-align: center;
+        }
+
+        .back-btn a {
+            background: #2c5282;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .back-btn a:hover {
+            background: #1a3a61;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="report-container">
+
+        <h2>Medical Diagnosis Report</h2>
+
+        <!-- SECTION: IMAGES -->
+        <div class="section-title">Uploaded Images</div>
+
+        <div class="image-box">
+            <div class="image-card">
+                <h3>Original Image</h3>
+                <img src="{{ image_path }}" alt="Uploaded Image">
+            </div>
+
+            <div class="image-card">
+                <h3>Grad-CAM Heatmap</h3>
+                <img src="{{ gradcam_path }}" alt="GradCAM">
+            </div>
+        </div>
+
+        <!-- SECTION: PREDICTION -->
+        <div class="section-title">Model Prediction</div>
+
+        <div class="prediction-box">
+            <strong>Disease:</strong> {{ predicted_class }} <br>
+            <strong>Confidence:</strong> {{ confidence }}%
+        </div>
+
+        <!-- SECTION: CLIP SIMILARITY -->
+        <div class="section-title">CLIP Visual-Language Similarity</div>
+
+        <div class="table-box">
+            <table>
+                <tr>
+                    <th>Disease Class</th>
+                    <th>Similarity Score</th>
+                </tr>
+
+                {% for key, value in clip_scores.items() %}
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>{{ '%.3f' | format(value) }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <!-- SECTION: BLIP CAPTION -->
+        <div class="section-title">Image Caption (BLIP)</div>
+
+        <div class="caption-box">
+            {{ caption }}
+        </div>
+
+        <!-- SECTION: EXPLANATION -->
+        <h3>AI Explanation</h3>
+<div style="background:#eef; padding:10px; border-radius:10px;">
+    {{ explanation }}
+</div>
+
+
+        <div class="back-btn">
+            <a href="/">Upload Another Image</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

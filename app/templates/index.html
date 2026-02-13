@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermAI – Skin Disease Detector</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 50%;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2e3b4e;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        .upload-box {
+            margin-top: 25px;
+            padding: 25px;
+            border: 2px dashed #4a90e2;
+            border-radius: 12px;
+            background: #f8fbff;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 20px;
+            background: #4a90e2;
+            border: none;
+            padding: 12px 25px;
+            color: white;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3575c5;
+        }
+
+        .disease-list {
+            text-align: left;
+            margin-top: 25px;
+            padding: 15px;
+            background: #f2f6fb;
+            border-radius: 12px;
+        }
+
+        .disease-list h3 {
+            margin-bottom: 8px;
+        }
+
+        .disease-list ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>DermAI – Skin Disease Detector</h1>
+        <p>Upload a skin lesion image and get AI-based diagnosis, explainability, and visual reasoning.</p>
+
+        <div class="disease-list">
+            <h3>This model can detect 7 types of skin diseases:</h3>
+            <ul>
+                <li>Actinic Keratosis (AK)</li>
+                <li>Basal Cell Carcinoma (BCC)</li>
+                <li>Benign Keratosis (BKL)</li>
+                <li>Dermatofibroma (DF)</li>
+                <li>Melanocytic Nevus (NV)</li>
+                <li>Melanoma (MEL)</li>
+                <li>Vascular Lesion (VASC)</li>
+            </ul>
+        </div>
+
+        <form action="/" method="POST" enctype="multipart/form-data">
+            <div class="upload-box">
+                <input type="file" name="image" required>
+            </div>
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+
+</body>
+</html>
